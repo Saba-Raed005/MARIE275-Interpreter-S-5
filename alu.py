@@ -19,3 +19,15 @@ def subt(ac,operand):
 def clear():
     return 0
 
+# Multiply two values and handle overflow
+def mult(ac,operand):
+    result = ac * operand
+    return to_signed_16bits(result)
+
+# Divide two values and handle overflow
+def div(ac,operand):
+    if operand == 0: # Check for division by zero
+        raise ZeroDivisionError("Division by zero")
+    result = int(ac/operand) # Truncate the result toward zero
+    return to_signed_16bits(result)
+
