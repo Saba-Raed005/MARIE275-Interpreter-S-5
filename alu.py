@@ -31,3 +31,19 @@ def div(ac,operand):
     result = int(ac/operand) # Truncate the result toward zero
     return to_signed_16bits(result)
 
+# Perform bitwise AND on two values
+def bitwise_and(ac,operand):
+    result = ac & operand
+    return to_signed_16bits(result)
+
+# Perform bitwise OR on two values
+def bitwise_or(ac,operand):
+    result = ac | operand
+    return to_signed_16bits(result)
+
+# Perform bitwise NOT on accumulator
+def bitwise_not(ac):
+    result = ~ac
+    return to_signed_16bits(result)
+
+
