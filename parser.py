@@ -35,7 +35,7 @@ class ParseError(Exception):
 def__ init__(self, line_no, msg):
 self.line_no = line_no
 self.msg = msg
-super().init(f"Error (line {line_no}): {msg}")
+super().__init__(f"Error (line {line_no}): {msg}")
 
 تجاهل التعليق بعد علامة / و المسافات الزائدة #
 def parse_line(raw_line, line_no):
