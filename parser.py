@@ -21,16 +21,16 @@ WITH_OPERAND = {
 اوامر البيانات #
 DATA_OPS = {"DEC", "HEX"}
 
-جميع التعليمات المسموحة و الاوامر المسموحة# 
+جميع التعليمات المسموحة و الاوامر المسموحة # 
 
 ALL_OPS = NO_OPERAND | WITH_OPERAND | DATA_OPS
 
 
- صيغة ال label : #
- ببلش بحرف و يتبعه حروف و ارقام #
+  يبدأ بحرف و يتبعه حروف او ارقام فقط : label  صيغة  ال  #
+
 LABEL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*$")
 
-خطأ في تحليل أو التحقق من سطر في ملف .mas #
+  .mas خطأ في تحليل أو التحقق من سطر في ملف #
 class ParseError(Exception):
 def__ init__(self, line_no, msg):
 self.line_no = line_no
@@ -56,12 +56,12 @@ if not label or not LABEL_RE.match(label):
 if not body:
   raise ParseError(line_no, "Label with no instruction")
 
-قسيم باقي السطر إلى تعليمة ومعاملاتت#
+قسيم باقي السطر إلى تعليمة ومعاملاتت #
 parts = body.split()
 op = parts[0].upper()
 args = parts[1:]
 
-التحقق من أن التعليمة معروفة#
+التحقق من أن التعليمة معروفة #
 if op not in ALL_OPS:
  raise ParseError(line_no, "Unknown instruction")
 
