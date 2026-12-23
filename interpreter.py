@@ -1,5 +1,9 @@
 import argparse
 from io_handler import IOHandler
+from parser import parse_file, ParseError
+from memory import Memory, MemoryError
+from cpu import CPU
+
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="MARIE275 Simulator")
@@ -7,6 +11,7 @@ def parse_arguments():
     parser.add_argument("--input", nargs="*", default=[], help="Input integers")
     parser.add_argument("--trace", action="store_true", help="Enable trace mode")
     return parser.parse_args()
+
 
 def validate_inputs(raw_inputs, io_handler):
     valid_inputs = []
@@ -20,14 +25,27 @@ def validate_inputs(raw_inputs, io_handler):
         valid_inputs.append(num)
     return valid_inputs
 
+
 def main():
     args = parse_arguments()
-    io = IOHandler([], trace=args.trace)
-    io.inputs = validate_inputs(args.input, io)
-    
-    print("File to run:", args.filename)
-    print("Validated inputs:", io.inputs)
-    print("Trace mode:", args.trace)
+    io_handler = IOHandler(trace=args.trace)
+    valid_inputs = validate_inputs(args.input, io_handler)
+    io_handler.inputs = valid_inputs
+
+    try:
+        parsed_lines = parse_file(args.filename)
+
+        memory = Memory()
+        memory.load(parsed_lines)
+
+        cpu = CPU(memory, io_handler)
+        cpu.run()
+
+    except (ParseError, MemoryError) as e:
+        io_handler.report_error(e.line, e.message)
+    except OSError as e:
+        io_handler.report_error(1, f"Cannot open file: {e}")
+
 
 if __name__ == "__main__":
     main()
