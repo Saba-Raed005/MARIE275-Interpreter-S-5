@@ -20,7 +20,7 @@ WITH_OPERAND = {
 # أوامر البيانات
 DATA_OPS = {"DEC", "HEX"}
 
-جميع التعليمات المسموحة و الاوامر المسموحة # 
+# جميع التعليمات والأوامر المسموحة 
 
 ALL_OPS = NO_OPERAND | WITH_OPERAND | DATA_OPS
 
