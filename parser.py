@@ -74,17 +74,17 @@ def parse_line(raw_line, line_no):
   return {"line": line_no, "label": label, "op": op, "operand": None}
  
 أي تعليمة أو أمر بيانات هنا يحتاج معاملاً واحداً فقط #
- if len(args) != 1:
- raise ParseError(line_no, "Missing or extra operand")
-operand = args[0]
+  if len(args) != 1:
+   raise ParseError(line_no, "Missing or extra operand")
+  operand = args[0]
 
 
   Skipcond التحقق من شرط #
- if op == "SKIPCOND":
-   if operand not in {"000", "400", "800"}:
-    raise ParseError(line_no, "Invalid Skipcond condition")
+  if op == "SKIPCOND":
+    if operand not in {"000", "400", "800"}:
+      raise ParseError(line_no, "Invalid Skipcond condition")
 ( من -32768 الى 32767  ) DEC التحقق من مدى القيمة العشرية #
- elif op == "DEC":
+  elif op == "DEC":
    if not DEC_RE.fullmatch(operand):
      raise ParseError(line_no,"Invalid decimal number")
    try:
@@ -95,30 +95,30 @@ operand = args[0]
     raise ParseError(line_no, "Number out of range")
      
       (  FFFF من 0000 الى  )HEX التحقق من مدى القيمة السداسية عشرية  #
-   elif op="HEX":
-     if not HEX_RE.fullmatch(operand)
+  elif op="HEX":
+     if not HEX_RE.fullmatch(operand):
         raise ParseError(line_no,"Invalid hexadecimal number" )
      num = int(operand,16)
      if num < 0x0000 or num > 0xFFFF:
         raise ParseError(line_no, "Number out of range")
-   else:
+  else:
      if not LABEL_RE.fullmatch(operand):
        if not HEX_RE.fullmatch(operand):
          raise ParseError(line_no,"Invalid operand")
        address = int(operand,16)
        if address  > 0xFFFF:
          raise ParseError(line_no , "Address out of range")
-   return {"line": line_no, "label": label, "op": op, "operand": operand}     
+  return {"line": line_no, "label": label, "op": op, "operand": operand}     
   
 
 def parse_file(file_path):
     قراءة الملف سطر بسطر مع حفظ رقم السطر الحقيقي # 
- with open(file_path, "r", encoding="utf-8") as f:
-  raw_lines = f.readlines()
- parsed_lines = []
- for line_no, raw_line in enumerate(raw_lines, start=1):
+  with open(file_path, "r", encoding="utf-8") as f:
+    raw_lines = f.readlines()
+  parsed_lines = []
+  for line_no, raw_line in enumerate(raw_lines, start=1):
     item = parse_line(raw_line, line_no)
     if item is not None:
       parsed_lines.append(item)
- return parsed_lines
+  return parsed_lines
 
