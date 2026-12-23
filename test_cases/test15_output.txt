@@ -1,0 +1,2 @@
+10
+Error (line 4): No input left
