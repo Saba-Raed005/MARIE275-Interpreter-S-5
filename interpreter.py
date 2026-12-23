@@ -1,5 +1,5 @@
 import argparse
-from io_handler import IOHandler
+from io_handler import IOHandler, IOErrorException
 from parser import parse_file, ParseError
 from memory import Memory, MemoryError
 from cpu import CPU
@@ -28,7 +28,7 @@ def validate_inputs(raw_inputs, io_handler):
 
 def main():
     args = parse_arguments()
-    io_handler = IOHandler(trace=args.trace)
+    io_handler = IOHandler([], trace=args.trace)
     valid_inputs = validate_inputs(args.input, io_handler)
     io_handler.inputs = valid_inputs
 
@@ -36,12 +36,14 @@ def main():
         parsed_lines = parse_file(args.filename)
 
         memory = Memory()
-        memory.load(parsed_lines)
+        memory.load_program(parsed_lines)
 
         cpu = CPU(memory, io_handler)
         cpu.run()
 
     except (ParseError, MemoryError) as e:
+        io_handler.report_error(e.line_no, e.msg)
+    except IOErrorException as e:
         io_handler.report_error(e.line, e.message)
     except OSError as e:
         io_handler.report_error(1, f"Cannot open file: {e}")
