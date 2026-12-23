@@ -23,7 +23,7 @@ DATA_OPS = {"DEC", "HEX"}
 
 ALL_OPS = NO_OPERAND | WITH_OPERAND | DATA_OPS
 
-  يبدأ بحرف و يتبعه حروف او ارقام فقط : label  صيغة  ال  #
+  يبدأ بحرف و يتبعه حروف او ارقام فقط : label  صيغة  ال #
 
 LABEL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
 
@@ -33,7 +33,7 @@ HEX_RE = re.compile(r"^[0-9A-Fa-f]+$")
 
   .mas خطأ في تحليل أو التحقق من سطر في ملف #
 class ParseError(Exception):
-  def__ init__(self, line_no, msg):
+  def __ init__(self, line_no, msg):
     self.line_no = line_no
     self.msg = msg
     super().__init__(f"Error (line {line_no}): {msg}")
@@ -71,7 +71,7 @@ def parse_line(raw_line, line_no):
   if op in NO_OPERAND:
    if args:
      raise ParseError(line_no, "Extra operand")
-  return {"line": line_no, "label": label, "op": op, "operand": None}
+   return {"line": line_no, "label": label, "op": op, "operand": None}
  
 أي تعليمة أو أمر بيانات هنا يحتاج معاملاً واحداً فقط #
   if len(args) != 1:
@@ -94,8 +94,8 @@ def parse_line(raw_line, line_no):
    if num < -32768 or num > 32767:
     raise ParseError(line_no, "Number out of range")
      
-      (  FFFF من 0000 الى  )HEX التحقق من مدى القيمة السداسية عشرية  #
-  elif op="HEX":
+      (  FFFF من 0000 الى  )HEX التحقق من مدى القيمة السداسية عشرية #
+  elif op=="HEX":
      if not HEX_RE.fullmatch(operand):
         raise ParseError(line_no,"Invalid hexadecimal number" )
      num = int(operand,16)
@@ -106,7 +106,7 @@ def parse_line(raw_line, line_no):
        if not HEX_RE.fullmatch(operand):
          raise ParseError(line_no,"Invalid operand")
        address = int(operand,16)
-       if address  > 0xFFFF:
+       if address  > 0xFFF:
          raise ParseError(line_no , "Address out of range")
   return {"line": line_no, "label": label, "op": op, "operand": operand}     
   
