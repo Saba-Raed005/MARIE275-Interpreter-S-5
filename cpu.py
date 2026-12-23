@@ -1,4 +1,5 @@
 from memory import MemoryError
+import alu 
 #Define the CPU class
 class CPU :
     # Initialize CPU registers and execution state
@@ -47,4 +48,61 @@ class CPU :
         line_no = instruction["line"]     # Get original line number
 
         return op, operand, line_no
-    
+
+        # Execute the decoded instruction
+    def execute(self, op, operand, line_no):
+
+        # Stop CPU execution
+        if op == "HALT":
+            self.halt()
+
+        # Jump to the specified address
+        elif op == "JUMP":
+            self.jump(operand)
+
+        # Load a value from memory into AC
+        elif op == "LOAD":
+            self.ac = self.memory.load(operand)
+
+        # Store AC value in memory
+        elif op == "STORE":
+            self.memory.store(operand, self.ac)
+
+        # Reset AC to zero
+        elif op == "CLEAR":
+            self.ac = alu.clear()
+                # Add a memory value to AC
+        elif op == "ADD":
+            self.ac = alu.add(self.ac, self.memory.load(operand))
+
+        # Subtract a memory value from AC
+        elif op == "SUBT":
+            self.ac = alu.subt(self.ac, self.memory.load(operand))
+
+        # Multiply AC by a memory value
+        elif op == "MULT":
+            self.ac = alu.mult(self.ac, self.memory.load(operand))
+
+        # Divide AC by a memory value
+        elif op == "DIV":
+            self.ac = alu.div(self.ac, self.memory.load(operand))
+
+        # Perform bitwise AND
+        elif op == "AND":
+            self.ac = alu.bitwise_and(self.ac, self.memory.load(operand))
+
+        # Perform bitwise OR
+        elif op == "OR":
+            self.ac = alu.bitwise_or(self.ac, self.memory.load(operand))
+
+        # Perform bitwise NOT
+        elif op == "NOT":
+            self.ac = alu.bitwise_not(self.ac)    
+                # Read the next input value into AC
+        elif op == "INPUT":
+            self.ac = self.io.get_input(line_no)
+
+        # Print the current AC value
+        elif op == "OUTPUT":
+            self.io.write_output(self.ac)
+            
