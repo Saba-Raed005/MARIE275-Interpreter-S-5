@@ -1,9 +1,8 @@
 import argparse
-from io_handler import IOHandler, IOErrorException
+from io_handler import IOHandler
 from parser import parse_file, ParseError
 from memory import Memory, MemoryError
 from cpu import CPU
-
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="MARIE275 Simulator")
@@ -11,7 +10,6 @@ def parse_arguments():
     parser.add_argument("--input", nargs="*", default=[], help="Input integers")
     parser.add_argument("--trace", action="store_true", help="Enable trace mode")
     return parser.parse_args()
-
 
 def validate_inputs(raw_inputs, io_handler):
     valid_inputs = []
@@ -24,7 +22,6 @@ def validate_inputs(raw_inputs, io_handler):
             io_handler.report_error(0, f"Input {num} out of 16-bit signed range (-32768 to 32767)")
         valid_inputs.append(num)
     return valid_inputs
-
 
 def main():
     args = parse_arguments()
@@ -43,11 +40,8 @@ def main():
 
     except (ParseError, MemoryError) as e:
         io_handler.report_error(e.line_no, e.msg)
-    except IOErrorException as e:
-        io_handler.report_error(e.line, e.message)
     except OSError as e:
         io_handler.report_error(1, f"Cannot open file: {e}")
-
 
 if __name__ == "__main__":
     main()
