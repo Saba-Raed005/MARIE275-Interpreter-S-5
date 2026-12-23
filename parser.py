@@ -24,6 +24,7 @@ DATA_OPS = {"DEC", "HEX"}
 ALL_OPS = NO_OPERAND | WITH_OPERAND | DATA_OPS
 
   يبدأ بحرف و يتبعه حروف او ارقام فقط : label  صيغة  ال #
+# صيغة ال label يبدأ بحرف و يتبعه حروف اوارقام 
 
 LABEL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
 
@@ -33,7 +34,7 @@ HEX_RE = re.compile(r"^[0-9A-Fa-f]+$")
 
   .mas خطأ في تحليل أو التحقق من سطر في ملف #
 class ParseError(Exception):
-  def __ init__(self, line_no, msg):
+  def __init__(self, line_no, msg):
     self.line_no = line_no
     self.msg = msg
     super().__init__(f"Error (line {line_no}): {msg}")
