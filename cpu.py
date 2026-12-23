@@ -39,4 +39,12 @@ class CPU :
         self.pc += 1
 
         return instruction 
+
+    # Decode the fetched instruction
+    def decode(self, instruction):
+        op = instruction["op"]            # Get operation name
+        operand = instruction["operand"]  # Get operand
+        line_no = instruction["line"]     # Get original line number
+
+        return op, operand, line_no
     
