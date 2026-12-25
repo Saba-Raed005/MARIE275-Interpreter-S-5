@@ -1,1 +1,14 @@
-
+Input
+Store N
+Loop,   Load N
+        Skipcond 800
+        Jump Done
+        Output
+        Subt One
+        Store N
+        Skipcond 000
+        Jump Loop
+        Output
+Done,   Halt
+N,      Dec 0
+One,    Dec 1
