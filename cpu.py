@@ -19,6 +19,27 @@ class CPU :
     def jump(self,address):
         self.pc=address
 
+        # Skip the next instruction if the condition is true
+    def skipcond(self, condition, line_no):
+
+        # Check if AC is negative
+        if condition in ("000", 0):
+            if self.ac < 0:
+                self.pc += 1
+
+        # Check if AC is zero
+        elif condition in ("400", 400, 0x400):
+            if self.ac == 0:
+                self.pc += 1
+
+        # Check if AC is positive
+        elif condition in ("800", 800, 0x800):
+            if self.ac > 0:
+                self.pc += 1
+
+        else:
+            self.io.report_error(line_no, "Invalid Skipcond condition")
+
     # fetch the current memory cell
     def fetch (self):
         try:
@@ -105,4 +126,49 @@ class CPU :
         # Print the current AC value
         elif op == "OUTPUT":
             self.io.write_output(self.ac)
+                # Perform conditional skipping
+        elif op == "SKIPCOND":
+            self.skipcond(operand, line_no)    
+        # Execute one instruction
+    def step(self):
+        address = self.pc  # Save the current instruction address
+        # Fetch and decode the instruction
+        instruction = self.fetch()
+        op, operand, line_no = self.decode(instruction)
+                # Check the maximum execution limit
+        if self.steps >= 100000:
+            self.io.report_error(line_no, "Too many steps")
+        # Execute the instruction and handle errors
+        try:
+            self.execute(op, operand, line_no)
+
+        except ZeroDivisionError:
+            self.io.report_error(line_no, "Division by zero")
+
+        except MemoryError as error:
+            self.io.report_error(line_no, error.msg)
+
+        # Update execution information
+        self.steps += 1
+        self.last_line = line_no 
+                # Format the instruction for tracing
+        instruction_text = op.title()
+
+        if operand is not None:
+            if op == "SKIPCOND":
+                if operand in ("400", 400, 0x400):
+                    instruction_text += " 400"
+                elif operand in ("800", 800, 0x800):
+                    instruction_text += " 800"
+                else:
+                    instruction_text += " 000"
+            else:
+                instruction_text += f" {operand:03X}"
+
+        # Print the execution trace
+        self.io.print_trace(address, instruction_text, self.ac)
+        # Run the program until Halt or an error occurs
+    def run(self):
+        while self.running:
+            self.step()
             
