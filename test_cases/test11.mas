@@ -1,4 +1,4 @@
-/ Unknown Instruction 
+/ Input: none 
 load A
 Addd A
 Halt
