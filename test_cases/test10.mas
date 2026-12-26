@@ -7,4 +7,5 @@
         Clear
         Subt X
 Print,  Output
+        Halt
 X,      Dec 0
