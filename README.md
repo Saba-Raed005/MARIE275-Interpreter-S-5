@@ -1,24 +1,70 @@
 # MARIE275 Interpreter
 
-A Python interpreter for **MARIE275**, an extended version of the MARIE stored-program computer architecture. It reads `.mas` assembly programs, loads instructions and data into a unified 4096-word memory, and executes them using a Fetch–Decode–Execute cycle with 16-bit two's-complement arithmetic.
-
----
+A Python-based interpreter for the MARIE (Machine Architecture that is Really Intuitive and Easy) assembly language. It parses, executes, and traces `.mas` programs while handling 16-bit arithmetic, logic operations, branching, and I/O.
 
 ## Project Structure
 
-- `interpreter.py`: Main entry point and Command-Line Interface (CLI) handler.
-- `parser.py`: Parses `.mas` files, strips comments/blank lines, and validates syntax and labels.
-- `memory.py`: Implements the 4096-word memory, two-pass loading, symbol table construction, and data/address validation.
-- `alu.py`: Performs 16-bit two's-complement arithmetic and bitwise logic operations (`Add`, `Subt`, `Mult`, `Div`, `And`, `Or`, `Not`, `Clear`).
-- `cpu.py`: Implements the `AC` and `PC` registers, control flow (`Jump`, `Skipcond`, `Halt`), and the Fetch–Decode–Execute loop.
-- `io_handler.py`: Manages program inputs, standard output (`Output`), trace logging (`--trace`), and standardized error reporting.
-- `test_cases/`: Contains `.mas` test programs (`test1.mas` – `test15.mas`) and their corresponding expected outputs (`testN_output.txt`).
+- `interpreter.py` — Main entry point to run `.mas` programs.
+- `io_handler.py` — Handles program input, output formatting, and execution tracing.
+- `cpu.py` — Implements the MARIE CPU instructions and execution logic.
+- `test_cases/` — Contains test `.mas` programs and their expected `*_output.txt` files.
 
----
+## Requirements
 
-## How to Run the Interpreter
+- Python 3.8 or higher
 
-Make sure you have **Python 3** installed. Run the interpreter from the terminal using:
+## Running the Interpreter
 
+### Basic Usage (No Input)
+Run a MARIE program that does not require any input:
 ```bash
-python interpreter.py <path_to_program.mas> [options]
+python interpreter.py test_cases/test5.mas
+```
+
+### Using `--input`
+For programs that use the `Input` instruction, pass space-separated integer values using `--input`:
+```bash
+python interpreter.py test_cases/test10.mas --input -12
+```
+Example with multiple inputs:
+```bash
+python interpreter.py test_cases/test1.mas --input 6 7
+```
+
+### Using `--trace`
+To inspect step-by-step execution details (PC, instruction, AC, etc.), add the `--trace` flag:
+```bash
+python interpreter.py test_cases/test10.mas --input -12 --trace
+```
+
+## Running Test Cases
+
+To run a test case and save its output (including error messages) to a file:
+```bash
+python interpreter.py test_cases/test10.mas --input -12 > actual_output.txt 2>&1
+```
+
+## Comparing Outputs
+
+Compare the actual output with the expected output file in `test_cases/`:
+
+**On Windows (CMD):**
+```bash
+fc test_cases\test10_output.txt actual_output.txt
+```
+
+**On Linux / macOS:**
+```bash
+diff test_cases/test10_output.txt actual_output.txt
+```
+
+## Example Test Cases
+
+- **Test 5 (`test5.mas`)** — No input. Verifies division by zero runtime error handling.
+  ```bash
+  python interpreter.py test_cases/test5.mas
+  ```
+- **Test 10 (`test10.mas`)** — Input: `-12`. Computes the absolute value of a negative input.
+  ```bash
+  python interpreter.py test_cases/test10.mas --input -12
+  ```
