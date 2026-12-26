@@ -157,4 +157,27 @@ class Memory:
         self._check_address(address)
         return self.cells[address]
 
-    
+    def load(self, address):
+        
+        self._check_address(address)
+        cell = self.cells[address]
+
+        if cell is None:
+            return 0
+        if cell["type"] == "instruction":
+            raise MemoryError(
+                f"Cannot read instruction as data at address {address} (line {cell.get('line')})"
+            )
+        return cell["value"]
+
+    def store(self, address, value):
+        
+        self._check_address(address)
+        old_cell = self.cells[address]
+        cell_data = {
+            "type": "data",
+            "value": self._to_int16(value),
+        }
+        if old_cell is not None and "line" in old_cell:
+            cell_data["line"] = old_cell["line"]
+        self.cells[address] = cell_data
