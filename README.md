@@ -4,9 +4,14 @@ A Python-based interpreter for the MARIE (Machine Architecture that is Really In
 
 ## Project Structure
 
+## Project Structure
+
 - `interpreter.py` — Main entry point to run `.mas` programs.
 - `io_handler.py` — Handles program input, output formatting, and execution tracing.
 - `cpu.py` — Implements the MARIE CPU instructions and execution logic.
+- `alu.py` — Handles 16-bit arithmetic and logic operations.
+- `memory.py` — Manages the simulated memory and label/address mapping.
+- `parser.py` — Parses `.mas` assembly files into instructions and data.
 - `test_cases/` — Contains test `.mas` programs and their expected `*_output.txt` files.
 
 ## Requirements
