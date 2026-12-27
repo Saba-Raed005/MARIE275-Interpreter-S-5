@@ -4,8 +4,6 @@ A Python-based interpreter for the MARIE (Machine Architecture that is Really In
 
 ## Project Structure
 
-## Project Structure
-## Project Structure
 
 - `interpreter.py` — Main entry point to run `.mas` programs.
 - `io_handler.py` — Handles program input, output formatting, and execution tracing.
