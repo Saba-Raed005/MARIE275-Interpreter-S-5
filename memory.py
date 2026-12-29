@@ -147,6 +147,7 @@ class Memory:
                     "type": "instruction",
                     "op": op,
                     "operand": resolved_operand,
+                    "original_operand": operand,
                     "line": line_no,
                 }
 
