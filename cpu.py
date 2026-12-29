@@ -151,19 +151,12 @@ class CPU :
         # Update execution information
         self.steps += 1
         self.last_line = line_no 
-                # Format the instruction for tracing
+        # Format the instruction for tracing
         instruction_text = op.title()
+        original_operand = instruction.get("original_operand")
 
-        if operand is not None:
-            if op == "SKIPCOND":
-                if operand in ("400", 400, 0x400):
-                    instruction_text += " 400"
-                elif operand in ("800", 800, 0x800):
-                    instruction_text += " 800"
-                else:
-                    instruction_text += " 000"
-            else:
-                instruction_text += f" {operand:03X}"
+        if original_operand is not None:
+            instruction_text += f" {original_operand}"  
 
         # Print the execution trace
         self.io.print_trace(address, instruction_text, self.ac)
