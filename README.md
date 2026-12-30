@@ -71,3 +71,25 @@ diff test_cases/test10_output.txt actual_output.txt
   ```bash
   python interpreter.py test_cases/test10.mas --input -12
   ```
+
+## Bonus: Indirect Addressing Instructions
+
+The interpreter also supports three additional instructions:
+
+- `LoadI X` — Loads a value into AC using the address stored at X.
+- `StoreI X` — Stores AC at the address stored at X.
+- `AddI X` — Adds the value at the address stored at X to AC.
+
+### Bonus Test Cases
+
+- **Test 16** — Tests LoadI and AddI. Expected outputs: 12 and 24.
+
+```bash
+python interpreter.py test_cases/test16.mas
+```
+
+- **Test 17** — Tests StoreI and LoadI. Expected output: 20.
+
+```bash
+python interpreter.py test_cases/test17.mas
+```
