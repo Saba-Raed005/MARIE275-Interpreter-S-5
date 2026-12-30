@@ -85,16 +85,32 @@ class CPU :
         elif op == "LOAD":
             self.ac = self.memory.load(operand)
 
+        # Load a value using indirect addressing
+        elif op == "LOADI":
+            address = self.memory.load(operand)
+            self.ac = self.memory.load(address)    
+
         # Store AC value in memory
         elif op == "STORE":
             self.memory.store(operand, self.ac)
 
+        # Store AC using indirect addressing
+        elif op == "STOREI":
+            address = self.memory.load(operand)
+            self.memory.store(address, self.ac)
+
         # Reset AC to zero
         elif op == "CLEAR":
             self.ac = alu.clear()
-                # Add a memory value to AC
+
+        # Add a memory value to AC
         elif op == "ADD":
             self.ac = alu.add(self.ac, self.memory.load(operand))
+
+        # Add a value using indirect addressing
+        elif op == "ADDI":
+            address = self.memory.load(operand)
+            self.ac = alu.add(self.ac, self.memory.load(address))    
 
         # Subtract a memory value from AC
         elif op == "SUBT":

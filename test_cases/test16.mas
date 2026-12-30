@@ -1,0 +1,9 @@
+/ Input: none
+LoadI Ptr
+Output
+AddI Ptr
+Output
+Halt
+
+Ptr, Dec 6
+Value, Dec 12
