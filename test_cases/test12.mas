@@ -1,5 +1,8 @@
 / Input: none
+/ Test label priority over hexadecimal address
+
 Load ABC
 Output
 Halt
+
 ABC, Dec 7
