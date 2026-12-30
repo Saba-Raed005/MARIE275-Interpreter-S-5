@@ -15,6 +15,9 @@ WITH_OPERAND = {
 "OR",
 "JUMP",
 "SKIPCOND",
+"LOADI",
+"STOREI",
+"ADDI",
 }
 
 # أوامر البيانات

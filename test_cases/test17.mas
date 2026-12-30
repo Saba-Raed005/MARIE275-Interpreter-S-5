@@ -1,0 +1,10 @@
+/ Input: none
+Load NewValue
+StoreI Ptr
+LoadI Ptr
+Output
+Halt
+
+Ptr, Dec 6
+Value, Dec 0
+NewValue, Dec 20
